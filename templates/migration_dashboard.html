@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Migration Dashboard</title>
+</head>
+<body>
+
+    <h1>Migration Dashboard</h1>
+
+    <hr>
+
+    {% if records %}
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>ID</th>
+                <th>Primary Email</th>
+                <th>Secondary Email</th>
+                <th>Photos Moved</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for record in records %}
+
+            <tr>
+                <td>{{ record.id }}</td>
+                <td>{{ record.primary_email }}</td>
+                <td>{{ record.secondary_email }}</td>
+                <td>{{ record.photos_moved }}</td>
+                <td>{{ record.status }}</td>
+                <td>
+                    <a href= "/start-migration/{{record.id}}">
+                <button> Start</button>
+                </a>
+                </td>
+                
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <h3>No Migration Records Found</h3>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="/">
+        <button>Back to Dashboard</button>
+    </a>
+
+</body>
+</html>

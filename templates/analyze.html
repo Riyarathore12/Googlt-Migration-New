@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Storage Analytics{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold mb-0 text-dark">Storage Analytics Summary</h4>
+            <a href="/" class="btn btn-sm btn-dashboard-outline px-3">
+                <i class="bi bi-arrow-left me-1"></i> Dashboard
+            </a>
+        </div>
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    {% for item in metrics %}
+                    <div class="col-12">
+                        <div class="p-3 bg-light rounded-3 d-flex justify-content-between align-items-center">
+                            <span class="fw-medium text-secondary">
+                                <i class="bi {{ item.icon }} me-2"></i>{{ item.label }}
+                            </span>
+                            <span class="fs-5 fw-bold text-dark">{{ item.value }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
